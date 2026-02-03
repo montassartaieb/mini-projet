@@ -1,0 +1,38 @@
+<div class="app-container">
+  <app-navbar></app-navbar>
+  
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer Optionnel -->
+  <footer class="premium-footer mt-5 p-4 text-center">
+    <div class="container">
+      <p class="mb-0 text-muted">&copy; 2026 Padel Reserve & Play. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<style>
+  .app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--light);
+  }
+
+  .main-content {
+    flex: 1;
+    padding: 2rem 0;
+  }
+
+  .premium-footer {
+    border-top: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+  }
+
+  :host-context(.dark-mode) .premium-footer {
+    background: rgba(15, 23, 42, 0.5);
+  }
+</style>

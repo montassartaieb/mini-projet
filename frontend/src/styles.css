@@ -1,0 +1,179 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  /* Primary Colors - Vibrant Padel Theme */
+  --primary: #4834d4;
+  --primary-light: #686de0;
+  --primary-dark: #341f97;
+  --secondary: #eb3b9e;
+  --secondary-light: #f54bb0;
+
+  /* Accent Colors */
+  --success: #20bf6b;
+  --danger: #eb3b9e;
+  --warning: #f7b731;
+  --info: #3867d6;
+
+  /* Neutral Colors */
+  --dark: #130f40;
+  --light: #f8faff;
+  --gray: #95afc0;
+  --gray-light: #dfe4ea;
+  --gray-dark: #57606f;
+
+  /* Background & Surface */
+  --card-bg: #ffffff;
+  --text-main: #130f40;
+  --text-muted: #95afc0;
+  --border-color: #ededed;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #4834d4 0%, #eb3b9e 100%);
+  --gradient-secondary: linear-gradient(135deg, #20bf6b 0%, #3867d6 100%);
+}
+
+.dark-mode {
+  --light: #0f172a;
+  --dark: #f8faff;
+  --card-bg: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  background-color: #0f172a;
+}
+
+body {
+  background-color: var(--light);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.card {
+  background-color: var(--card-bg) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+/* SweetAlert2 Dark Mode Helper */
+.swal2-popup {
+  background-color: var(--card-bg) !important;
+  color: var(--text-main) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.fw-black {
+  font-family: 'Outfit', sans-serif;
+}
+
+.card {
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(72, 52, 212, 0.15);
+}
+
+/* Button Styles */
+.btn-primary {
+  background: var(--gradient-primary);
+  border: none;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 0.75rem 2rem;
+  box-shadow: 0 4px 20px rgba(72, 52, 212, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #5a45e5 0%, #f54bb0 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(72, 52, 212, 0.4);
+}
+
+.btn-primary span {
+  position: relative;
+  z-index: 1;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide In Animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--light);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #4834d4 0%, #eb3b9e 100%);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #5a45e5 0%, #f54bb0 100%);
+}
